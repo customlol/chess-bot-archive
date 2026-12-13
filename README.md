@@ -10,21 +10,23 @@ An unofficial Firefox & Chrome extension that restores **253 retired seasonal & 
 - **Year Filter Tabs** injected cleanly into `/play/computer`.
 - **Popup Controls** to toggle archive injection, show/hide pre-v2 (2021–2023) profile-only bots, and inspect RPC calls.
 
-To download the extension, download the latest `.zip` for your browser from the [Releases](https://github.com/customlol/chess-bot-archive/releases) page (don't use the green **Code -> Download ZIP** button).
 
 ## Installation (Firefox)
-1. Extract this archive into your extension folder.
-2. Open `about:debugging#/runtime/this-firefox` in Firefox.
-3. Click **Load Temporary Add-on...** and select `manifest.json` (or click **Reload** if updating).
-4. Visit `https://www.chess.com/play/computer` and hard-reload (**Ctrl+Shift+R**).
+
+1. Download the latest Firefox `.zip` from the [Releases](https://github.com/customlol/chess-bot-archive/releases) page (don't use the green **Code → Download ZIP** button).
+2. Extract the archive into your extension folder.
+3. Open `about:debugging#/runtime/this-firefox` in Firefox.
+4. Click **Load Temporary Add-on...** and select `manifest.json` (or click **Reload** if updating).
+5. Visit `https://www.chess.com/play/computer` and hard-reload (`Ctrl+Shift+R`).
 
 ## Installation (Chrome)
 
-1. Extract the Chrome release archive into its own folder (make sure `manifest.json` sits directly inside the folder you pick, not nested one level deeper).
-2. Open `chrome://extensions` in Chrome (or `edge://extensions` / `brave://extensions` on Chromium-based browsers).
-3. Turn on **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the extracted extension folder (or click the **Reload** icon on the card if updating).
-5. Visit `https://www.chess.com/play/computer` and hard-reload (`Ctrl+Shift+R`).
+1. Download the latest Chrome `.zip` from the [Releases](https://github.com/customlol/chess-bot-archive/releases) page (don't use the green **Code → Download ZIP** button).
+2. Extract the archive into its own folder (make sure `manifest.json` sits directly inside the folder you pick, not nested one level deeper).
+3. Open `chrome://extensions` in Chrome (or `edge://extensions` / `brave://extensions` on Chromium-based browsers).
+4. Turn on **Developer mode** in the top-right corner.
+5. Click **Load unpacked** and select the extracted extension folder (or click the **Reload** icon on the card if updating).
+6. Visit `https://www.chess.com/play/computer` and hard-reload (`Ctrl+Shift+R`).
 
 
 ## Missing Dialogue / Lost Media Callout
