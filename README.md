@@ -28,6 +28,9 @@ An unofficial Firefox & Chrome extension that restores **253 retired seasonal & 
 5. Click **Load unpacked** and select the extracted extension folder (or click the **Reload** icon on the card if updating).
 6. Visit `https://www.chess.com/play/computer` and hard-reload (`Ctrl+Shift+R`).
 
+## Video Tutorial for both Chrome and Firefox if you are confused.
+
+[![Watch the installation tutorial](https://img.youtube.com/vi/rmAW2gFFCG8/hqdefault.jpg)](https://www.youtube.com/watch?v=rmAW2gFFCG8)
 
 ## Missing Dialogue / Lost Media Callout
 
