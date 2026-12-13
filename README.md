@@ -1,4 +1,4 @@
-# Bot Archive (for Chess.com) — v2.5.0
+# Bot Archive (for Chess.com) — v1.0.0
 
 An unofficial Firefox extension that restores **253 retired seasonal & event bots** across **53 groups** (2021–2026) directly into `chess.com/play/computer`, complete with year filter tabs and live dialogue for **217 bots**.
 
