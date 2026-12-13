@@ -19,7 +19,7 @@ An unofficial Firefox & Chrome extension that restores **253 retired seasonal & 
 4. Click **Load Temporary Add-on...** and select `manifest.json` (or click **Reload** if updating).
 5. Visit `https://www.chess.com/play/computer` and hard-reload (`Ctrl+Shift+R`).
 
-## Installation (Chrome)
+## Installation (Chrome/Edge/Brave)
 
 1. Download the latest Chrome `.zip` from the [Releases](https://github.com/customlol/chess-bot-archive/releases) page (don't use the green **Code → Download ZIP** button).
 2. Extract the archive into its own folder (make sure `manifest.json` sits directly inside the folder you pick, not nested one level deeper).
