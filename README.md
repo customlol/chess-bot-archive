@@ -37,6 +37,10 @@ An unofficial Firefox & Chrome extension that restores **253 retired seasonal & 
 ## Video Tutorial for both Chrome and Firefox if you are confused.
 [![Watch the installation tutorial](https://img.youtube.com/vi/rmAW2gFFCG8/hqdefault.jpg)](https://www.youtube.com/watch?v=rmAW2gFFCG8)
 
+
+## Video Tutorial for making custom bots if you are confused.
+[![Watch the installation tutorial](https://img.youtube.com/vi/Z88WVRQGUoQ/hqdefault.jpg)](https://www.youtube.com/watch?v=Z88WVRQGUoQ)
+
 ## Missing Dialogue / Lost Media Callout
 
 **217 of 253** archived bots include their complete original Chess.com v2 speech files, and **5** additional bots (**Scaredy Cat**, **Angry Cat**, **Mr. Grumpers**, **Catspurrov**, and **M3GAN**) include partial verbatim dialogue restored from 2023 community logs.
