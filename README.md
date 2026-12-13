@@ -10,6 +10,8 @@ An unofficial Firefox & Chrome extension that restores **253 retired seasonal & 
 - **Year Filter Tabs** injected cleanly into `/play/computer`.
 - **Popup Controls** to toggle archive injection, show/hide pre-v2 (2021–2023) profile-only bots, and inspect RPC calls.
 
+To download the extension, download the latest `.zip` for your browser from the [Releases](https://github.com/customlol/chess-bot-archive/releases) page (don't use the green **Code -> Download ZIP** button).
+
 ## Installation (Firefox)
 1. Extract this archive into your extension folder.
 2. Open `about:debugging#/runtime/this-firefox` in Firefox.
