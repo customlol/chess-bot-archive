@@ -15,3 +15,30 @@ An unofficial Firefox extension that restores **253 retired seasonal & event bot
 2. Open `about:debugging#/runtime/this-firefox` in Firefox.
 3. Click **Load Temporary Add-on...** and select `manifest.json` (or click **Reload** if updating).
 4. Visit `https://www.chess.com/play/computer` and hard-reload (**Ctrl+Shift+R**).
+
+## Installation (Chrome)
+
+1. Extract the Chrome release archive into its own folder (make sure `manifest.json` sits directly inside the folder you pick, not nested one level deeper).
+2. Open `chrome://extensions` in Chrome (or `edge://extensions` / `brave://extensions` on Chromium-based browsers).
+3. Turn on **Developer mode** in the top-right corner.
+4. Click **Load unpacked** and select the extracted extension folder (or click the **Reload** icon on the card if updating).
+5. Visit `https://www.chess.com/play/computer` and hard-reload (`Ctrl+Shift+R`).
+
+
+## Missing Dialogue / Lost Media Callout
+
+**217 of 253** archived bots include their complete original Chess.com v2 speech files, and **5** additional bots (**Scaredy Cat**, **Angry Cat**, **Mr. Grumpers**, **Catspurrov**, and **M3GAN**) include partial verbatim dialogue restored from 2023 community logs.
+
+The remaining **31 pre-v2 bots** (2021–2023) used Chess.com's legacy inline `phraseList` system loaded dynamically into `sessionStorage` (`bot-personalities-data-...`) rather than standalone `speech-assets.chess.com` files, and their raw payloads were never captured by public web archives. They are still 100% playable with their ratings, styles, and avatars, just silent in chat.
+
+**Help complete the archive!** If you saved a browser `sessionStorage` dump (`bot-personalities-data-...`) or HAR capture from Chess.com between **October 2021 and mid-2023**, please open an issue or PR! We are specifically looking for full `phraseList` dialogue for:
+
+- **Cat Bots (Jan 2023 — partial speech only):** Scaredy Cat (`ScaredyCatBot`), Angry Cat (`AngryDinnerCatBot`), Mr. Grumpers (`MrGrumpersBot`), Catspurrov (`CatspurrovBot`), M3GAN (`M3GANbot`)
+- **A.I. Bots (2023):** PAL 9000 (`Pal9000Bot`), Skyweb (`SkyWebBot`), Agent Chess (`AgentChessbot1`)
+- **Artist Bots (2023):** Donatello (`donatello-bardi`), Raphael (`raphael-urbino`), Artemisia (`artemisia-gentileschi`), Michelangelo (`michelangelo-simoni`), Leonardo (`leonardo-da-vinci`)
+- **Super Plumber Bots (2023):** Boshi (`BoshiBot`), Fabigi (`FabigiBot`), Lario (`LarioBot`), Princess Nectarine (`PrincessNectarineBot`), Howser (`HowserBot`)
+- **Women's History Month (Mar 2023):** Jane Goodall (`JaneGoodallBot`), Hedy Lamarr (`HedyLamarrBot`), Ada Lovelace (`AdaLovelaceBot`), Mary Jackson (`MaryJacksonBot`), Malala Yousafzai (`MalalaYousafzaiBot`)
+- **Billionaire Bots (2022):** Barron Wuffet (`BarronWuffetBot`), Biff Jezos (`BiffJezosBot`), Zark Muckerberg (`ZarkMuckerbergBot`), Melon Husk (`MelonHuskBot`), Gill Bates (`GillBatesBot`)
+- **Mom Bots (2022):** Mom With Cookies (`MomWithCookies`), Mom With Hugs (`MomWithHugs`), Mom With Advice (`MomWithAdvice`), Mom With Chancla (`MomWithChancla`)
+- **Halloween 2021:** Jack-o-lantern (`JackoLanternBot`)
+- **Holiday 2021–2022:** Powder the Snowman (`powder-bot`), Eve the Elf (`Eve-Bot`), Dash the Reindeer (`Dash-Bot`)
