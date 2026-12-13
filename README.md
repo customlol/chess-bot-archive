@@ -12,6 +12,9 @@ An unofficial Firefox & Chrome extension that restores **253 retired seasonal & 
 - **217 Bots with Live Speech** served from official dialogue assets.
 - **Year Filter Tabs** injected cleanly into `/play/computer`.
 - **Popup Controls** to toggle archive injection, show/hide pre-v2 (2021–2023) profile-only bots, and inspect RPC calls.
+- **Custom Bots** Make your own custom bots using the "add_custom_bot.py" file!
+
+
 
 
 ## Installation (Firefox)
