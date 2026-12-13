@@ -51,3 +51,49 @@ The remaining **31 pre-v2 bots** (2021–2023) used Chess.com's legacy inline `p
 - **Mom Bots (2022):** Mom With Cookies (`MomWithCookies`), Mom With Hugs (`MomWithHugs`), Mom With Advice (`MomWithAdvice`), Mom With Chancla (`MomWithChancla`)
 - **Halloween 2021:** Jack-o-lantern (`JackoLanternBot`)
 - **Holiday 2021–2022:** Powder the Snowman (`powder-bot`), Eve the Elf (`Eve-Bot`), Dash the Reindeer (`Dash-Bot`)
+
+
+
+## FAQ
+
+<details>
+<summary><b>Will using this get me banned on Chess.com?</b></summary>
+
+Almost certainly not. This extension only runs on `/play/computer` to restore retired bots and does not touch live games against human players, ratings, or paid features. If you'd rather be extra cautious, you can always play archived bots while logged out or toggle the extension off when playing humans.
+</details>
+
+<details>
+<summary><b>Does this work on mobile (iOS / Android)?</b></summary>
+
+No—this extension is built for desktop browsers only, and mobile support is not planned.
+</details>
+
+<details>
+<summary><b>Does this work on Edge, Brave, or Opera?</b></summary>
+
+Yes! Use the **Chrome** `.zip` from the [Releases](https://github.com/customlol/chess-bot-archive/releases) page and load it unpacked at `edge://extensions`, `brave://extensions`, or `opera://extensions`.
+</details>
+
+<details>
+<summary><b>Why does the Firefox extension disappear when I close Firefox?</b></summary>
+
+Add-ons loaded through `about:debugging` are temporary by design in standard Firefox, so they unload when the browser closes. You just need to re-select `manifest.json` there when you reopen Firefox.
+</details>
+
+<details>
+<summary><b>Why are some 2021–2023 bots silent in chat?</b></summary>
+
+Older pre-v2 bots loaded their dialogue dynamically instead of using standalone speech files, so some of those original lines weren't captured by public web archives. Those bots are still 100% playable with their ratings, styles, and avatars—just without chat lines until community dumps are found.
+</details>
+
+<details>
+<summary><b>Chrome says "Manifest file is missing or unreadable" — how do I fix it?</b></summary>
+
+Make sure you downloaded the **Chrome** `.zip` from the [Releases](https://github.com/customlol/chess-bot-archive/releases) page (not the green **Code → Download ZIP** button), extracted it first, and selected the folder that directly contains `manifest.json`.
+</details>
+
+<details>
+<summary><b>I only see the extension popup, and not on chess.com. </b></summary>
+You accidentally opened the "popup.html" file. Follow the step by step instructions or use the video tutorial if you need more help.
+</details>
+
