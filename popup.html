@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bot Archive (for Chess.com)</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 14px;
+      background: #262421;
+      color: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      color: #81b64c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ver {
+      font-size: 11px;
+      color: #c5e3a5;
+      background: #364528;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .sub {
+      color: #a6a39e;
+      font-size: 11.5px;
+      margin-bottom: 12px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .stat {
+      background: #302e2b;
+      border: 1px solid #3c3934;
+      border-radius: 6px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stat b {
+      display: block;
+      font-size: 16px;
+      color: #ffffff;
+    }
+    .stat span {
+      font-size: 10.5px;
+      color: #a6a39e;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: #302e2b;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .toggle-row:hover {
+      background: #383531;
+    }
+    .toggle-row span {
+      font-size: 12.5px;
+    }
+    .toggle-row input {
+      accent-color: #81b64c;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    button.primary {
+      width: 100%;
+      padding: 9px;
+      margin-top: 4px;
+      border: none;
+      border-radius: 6px;
+      background: #81b64c;
+      color: #161512;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.primary:hover {
+      background: #95cc5e;
+    }
+    details {
+      margin-top: 12px;
+      background: #1f1d1a;
+      border: 1px solid #3c3934;
+      border-radius: 6px;
+      padding: 7px 9px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 11.5px;
+      color: #b7e27d;
+      font-weight: 600;
+    }
+    #rpc-log {
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: #cfccc7;
+      max-height: 150px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .footer {
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: #8a8782;
+      text-align: center;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bot Archive <span class="ver">v2.6</span></h1>
+  <div class="sub">2021–2026 retired seasonal &amp; event bots</div>
+
+  <div class="stats">
+    <div class="stat"><b id="s-groups">-</b><span>Groups</span></div>
+    <div class="stat"><b id="s-bots">-</b><span>Bots</span></div>
+    <div class="stat"><b id="s-speech">-</b><span>w/ Speech</span></div>
+  </div>
+
+  <label class="toggle-row">
+    <span>Enable Archive Injection</span>
+    <input type="checkbox" id="chk-enabled" checked />
+  </label>
+
+  <label class="toggle-row">
+    <span>Include 2021–2023 bots w/o speech</span>
+    <input type="checkbox" id="chk-profile-only" checked />
+  </label>
+
+  <button class="primary" id="btn-reload">Reload /play/computer</button>
+
+  <details>
+    <summary>RPC Inspector (debug log)</summary>
+    <div id="rpc-log">No RPC calls captured yet. Open chess.com/play/computer and reload.</div>
+  </details>
+
+  <div class="footer">
+    Unofficial community project. Not affiliated with or endorsed by Chess.com.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

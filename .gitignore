@@ -1,0 +1,8 @@
+﻿dist/
+__pycache__/
+*.pyc
+recovered_phraselists/
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db

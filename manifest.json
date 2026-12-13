@@ -1,0 +1,54 @@
+{
+  "manifest_version": 2,
+  "name": "Bot Archive (for Chess.com)",
+  "version": "2.6.0",
+  "description": "Unofficial archive of 256 retired seasonal & event bots (2021\u20132026) with 98 opening books & year filter tabs. Compatible with Chess.com (not affiliated).",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chess-bot-archive@custom.local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "storage",
+    "*://www.chess.com/*",
+    "*://api.chess.com/*",
+    "*://speech-assets.chess.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.chess.com/play/computer*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_action": {
+    "default_icon": "icons/icon.svg",
+    "default_title": "Bot Archive (for Chess.com)",
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    "data/archived_bots.json",
+    "data/speech/*",
+    "data/books/*"
+  ]
+}
