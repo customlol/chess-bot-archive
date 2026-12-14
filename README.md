@@ -3,7 +3,7 @@
 An unofficial Firefox & Chrome extension that restores **253 retired seasonal & event bots** across **53 groups** (2021–2026) directly into `chess.com/play/computer`, complete with year filter tabs and live dialogue for **217 bots**.
 
 > [!NOTE]
-> **Desktop only:** This extension is built for desktop browsers (Firefox, Chrome, Edge, Brave). Mobile support (iOS/Android) is not planned.
+> **Desktop Recommended:** This extension is mainly built for desktop browsers (Firefox, Chrome, Edge, Brave). Mobile support is only possible by playing Chess(dot)com in the browser using a browser that supports extensions. I also don't have a specific tutorial for mobile, but if you have a Chromium-based browser like Kiwi Browser (Android) or Microsoft Edge (IOS/Android), it is pretty much the exact same steps as installing it onto Chrome.
 
 > **Disclaimer:** This is an independent, non-commercial fan project. It is **not affiliated with, endorsed by, or sponsored by Chess.com**. It only modifies the computer-bot selection page and does not provide engine assistance, move suggestions, or anything affecting live games against human players.
 
