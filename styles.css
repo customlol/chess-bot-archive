@@ -70,11 +70,19 @@
   color: #ffffff;
 }
 
+.cba-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
 .cba-search-wrap {
   position: relative;
   display: flex;
   align-items: center;
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .cba-search-icon {
@@ -149,6 +157,105 @@
   color: #ffffff;
 }
 
+.cba-random-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.28);
+  color: rgba(255, 255, 255, 0.86);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease;
+}
+
+.cba-random-btn:hover {
+  background: rgba(129, 182, 76, 0.24);
+  border-color: rgba(129, 182, 76, 0.72);
+  color: #ffffff;
+}
+
+.cba-random-btn:active {
+  transform: scale(0.97);
+}
+
+.cba-random-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #b7e27d;
+}
+
+.cba-elo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.cba-elo-pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.24);
+  color: rgba(255, 255, 255, 0.68);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.cba-elo-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.cba-elo-pill.cba-elo-pill-active {
+  background: #81b64c;
+  border-color: #81b64c;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+}
+
+.cba-elo-pill.cba-elo-pill-active:hover {
+  background: #8fc459;
+  border-color: #8fc459;
+}
+
+@keyframes cbaRandomPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(129, 182, 76, 0.85);
+    outline: 2px solid #81b64c;
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(129, 182, 76, 0);
+    outline: 2px solid #b7e27d;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(129, 182, 76, 0);
+    outline: 2px solid transparent;
+  }
+}
+
+.cba-random-picked {
+  border-radius: 6px;
+  animation: cbaRandomPulse 0.9s ease-out 2;
+}
+
 .cba-year-pill {
   display: inline-flex;
   align-items: center;
@@ -166,6 +273,121 @@
 .cba-year-pill.cba-year-pill-custom {
   color: #d6efae;
   background: rgba(129, 182, 76, 0.28);
+}
+
+.cba-tile-anchor {
+  position: relative !important;
+}
+
+.cba-crowns-row {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: rgba(20, 18, 15, 0.72);
+  color: #f7c936;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
+  pointer-events: none;
+  line-height: 1;
+}
+
+.cba-crown-icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.cba-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 99999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(33, 31, 28, 0.96);
+  border: 1px solid rgba(245, 200, 76, 0.55);
+  color: #f6f4ef;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cba-toast.cba-toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cba-toast.cba-toast-info {
+  border-color: rgba(129, 182, 76, 0.65);
+}
+
+.cba-toast-crown {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #f5c84c;
+}
+
+@media (max-width: 600px) {
+  .cba-elo-pills {
+    gap: 5px;
+  }
+
+  .cba-elo-pill {
+    padding: 5px 9px;
+    font-size: 11.5px;
+  }
+
+  .cba-random-btn {
+    padding: 0 9px;
+  }
+
+  .cba-year-pill {
+    margin-left: 5px;
+    padding: 1px 5px;
+    font-size: 10px;
+  }
+
+  .cba-crowns-row {
+    bottom: 1px;
+    gap: 1px;
+    padding: 1px 3px;
+  }
+
+  .cba-crown-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .cba-toast {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    justify-content: center;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cba-random-label {
+    display: none;
+  }
 }
 
 .cba-hidden {

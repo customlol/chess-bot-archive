@@ -69,6 +69,19 @@
     .toggle-row:hover {
       background: #383531;
     }
+    .toggle-row.sub-toggle {
+      margin-left: 12px;
+      padding: 6px 10px;
+      border-left: 2px solid #81b64c;
+    }
+    .toggle-row.sub-toggle span {
+      font-size: 12px;
+      color: #d6d3ce;
+    }
+    .toggle-row.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
     .toggle-row span {
       font-size: 12.5px;
     }
@@ -92,6 +105,22 @@
     }
     button.primary:hover {
       background: #95cc5e;
+    }
+    button.secondary {
+      width: 100%;
+      padding: 8px 9px;
+      margin-top: 8px;
+      border: 1px solid #3c3934;
+      border-radius: 6px;
+      background: #302e2b;
+      color: #f0f0f0;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    button.secondary:hover {
+      background: #383531;
+      border-color: #81b64c;
     }
     details {
       margin-top: 12px;
@@ -145,7 +174,18 @@
     <input type="checkbox" id="chk-profile-only" checked />
   </label>
 
-  <button class="primary" id="btn-reload">Reload /play/computer</button>
+  <label class="toggle-row">
+    <span>Archived Event Themes</span>
+    <input type="checkbox" id="chk-backgrounds" checked />
+  </label>
+
+  <label class="toggle-row sub-toggle" id="row-pieces-board">
+    <span>Custom Pieces &amp; Board</span>
+    <input type="checkbox" id="chk-pieces-board" checked />
+  </label>
+
+  <button class="primary" id="btn-reload" type="button">Reload /play/computer</button>
+  <button class="secondary" id="btn-bot-maker" type="button">Custom Bot Maker</button>
 
   <details>
     <summary>RPC Inspector (debug log)</summary>
@@ -156,6 +196,7 @@
     Unofficial community project. Not affiliated with or endorsed by Chess.com.
   </div>
 
+  <script src="storage.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

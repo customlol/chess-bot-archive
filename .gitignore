@@ -1,8 +1,30 @@
-﻿dist/
+﻿# Build outputs & packaged zips
+dist/
+web-ext-artifacts/
+*.zip
+*.xpi
+*.crx
+
+# Backups & Wayback scraping dumps
+bot_backup/
+cdx_recovered/
+cdx.json
+recovery_report.json
+
+# Python cache
 __pycache__/
 *.pyc
-recovered_phraselists/
-*.bak
-*.tmp
+
+# One-off scraper scripts (delete these lines if you want them on GitHub)
+probe_and_add_extras.py
+probe_and_add_sets.py
+recover_from_cdx.py
+add_custom_bot.py
+TOOLS/
+
+# OS & editor junk
 .DS_Store
 Thumbs.db
+.vscode/
+.agent/
+.antigravity/

@@ -1,0 +1,295 @@
+{
+  "_readme": "Map each group's configurationKey to { \"background\": \"\", \"board\": \"\", \"piecesBaseUrl\": \"\" }. Leave unmapped fields as empty strings \"\" to keep Chess.com's default or native themeUuid assets. Supports https:// URLs or local extension paths under data/themes/.... For piecesBaseUrl, /wp.png, /wn.png, /wb.png, /wr.png, /wq.png, /wk.png and /bp.png../bk.png are appended automatically.",
+  "groups": {
+    "archive-2026-alien-bots": {
+      "background": "https://assets-themes.chess.com/image/ckv59/background.png",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-band-class": {
+      "background": "https://assets-themes.chess.com/image/i45ej/background.png",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-cryptids": {
+      "background": "https://assets-themes.chess.com/image/aahha/background.png",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-endgame-heroes": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-grand-chess-auto": {
+      "background": "https://assets-themes.chess.com/image/wxc0m/background.png",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-k-pop-bots": {
+      "background": "https://assets-themes.chess.com/image/tdovi/background.png",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-new-year-s-2026": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-pirate-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-queen-of-chess-judit-polgar": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-the-circus": {
+      "background": "https://assets-themes.chess.com/image/s40ch/background.png",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-the-frozen-five": {
+      "background": "https://assets-themes.chess.com/image/fonit/background.png",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-the-odyssey": {
+      "background": "https://images.chesscomfiles.com/uploads/images_users/tiny_mce/GeniusGothamSub/phpvqeqbhbsl8c01GRfJxj.png",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2026-the-woods": {
+      "background": "https://assets-themes.chess.com/image/1955a/background.jpg",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-bbq": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-chess-pieces": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-chess-the-musical": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-dinosaurs": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-earth-day-2025": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-halloween-2025": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-holiday-2025": {
+      "background": "https://assets-themes.chess.com/image/ftebi/background.png",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-karate-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-martin-s-family": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-old-school-runescape": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-the-heist-crew": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-trash-talkers": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2025-valentines-checkmating-game": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-back-to-school": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-chess-divers": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-chess-murder-mystery": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-discord-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-generation-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-halloween-2024": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-holiday-2024": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-kingdom-chess": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-magnus-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-mechanical-turk-summer-2024": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-moo-deng-pygmy-hippos": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-pulled-special-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-roman-empire": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2024-ultra-85": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-a-i-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-artist-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-cat-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-chess-club-regulars": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-chesstice-league": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-clash-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-dog-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-duolingo": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-halloween-2023": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-halloween-2023-pre-twist": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-super-plumber-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2023-women-s-history-month-2023": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2022-billionaire-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2022-mom-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2022-zombie-bots-2022": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2021-halloween-2021": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-2021-holiday-2021-2022": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    },
+    "archive-extras-meme-bots": {
+      "background": "",
+      "board": "",
+      "piecesBaseUrl": ""
+    }
+  }
+}

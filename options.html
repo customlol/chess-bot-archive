@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Bot Archive — Options &amp; Custom Bot Maker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px 32px; background: #1e1e1e; color: #eee; }
+    h1, h2 { color: #81b64c; }
+    label { display: block; margin-top: 12px; font-weight: 600; font-size: 14px; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; background: #2c2c2c; color: #fff; border: 1px solid #444; border-radius: 6px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button { margin-top: 14px; padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; background: #81b64c; color: #fff; }
+    button:hover { filter: brightness(1.06); }
+    button.secondary { background: #444; }
+    button.danger { background: #c0392b; padding: 6px 10px; margin-top: 0; }
+    .panel { background: #262421; border: 1px solid #3c3934; border-radius: 10px; padding: 14px 16px; margin: 16px 0 22px; }
+    .panel h2 { margin: 0 0 8px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .progress-summary { font-size: 13.5px; color: #dcd9d4; margin-bottom: 8px; }
+    .progress-summary strong { color: #f5c84c; }
+    .progress-bar-track { width: 100%; height: 8px; background: #181715; border-radius: 999px; overflow: hidden; border: 1px solid #3c3934; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #81b64c, #f5c84c); border-radius: 999px; transition: width 0.25s ease; }
+    .bot-card { display: flex; justify-content: space-between; align-items: center; background: #2a2a2a; padding: 10px 14px; border-radius: 8px; margin-top: 8px; gap: 12px; }
+    .bot-card-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
+    .bot-card-actions button { margin-top: 0; padding: 6px 10px; font-size: 12.5px; }
+    .bot-meta { display: block; font-size: 12px; color: #a6a39e; margin-top: 2px; }
+    .avatar-input-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+    .avatar-input-row input { margin-top: 0; flex: 1; min-width: 0; }
+    .avatar-input-row button { margin-top: 0; padding: 8px 12px; white-space: nowrap; font-size: 13px; }
+    .label-action-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .label-action-row label { margin-top: 0; }
+    .label-action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .label-action-row button { margin-top: 0; padding: 5px 10px; font-size: 12px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .status { margin-top: 10px; min-height: 20px; font-size: 13px; color: #b7e27d; }
+    .status.error { color: #ff7b72; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.72); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+    .modal-backdrop.hidden { display: none; }
+    .modal-dialog { width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; background: #262421; border: 1px solid #3c3934; border-radius: 12px; padding: 18px 20px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55); box-sizing: border-box; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .modal-header h3 { margin: 0; color: #81b64c; font-size: 17px; }
+    .modal-close { margin-top: 0; padding: 4px 10px; background: #383531; color: #eee; font-size: 16px; line-height: 1.2; }
+    .modal-note { font-size: 13px; color: #cfccc7; line-height: 1.45; margin: 6px 0 10px; }
+    .modal-warn { font-size: 12.5px; color: #f6d57a; background: rgba(240, 193, 75, 0.14); border: 1px solid rgba(240, 193, 75, 0.32); border-radius: 6px; padding: 8px 10px; margin-top: 10px; }
+    .modal-warn.hidden { display: none; }
+    .toggle-inline { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .toggle-inline input { width: 16px; height: 16px; margin: 0; accent-color: #81b64c; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; background: #1f1d1a; border: 1px solid #3c3934; border-radius: 8px; cursor: pointer; margin-top: 4px; }
+    .setting-row:hover { background: #2d2a26; }
+    .setting-row.setting-sub-row { margin-top: 8px; margin-left: 16px; border-left: 3px solid #81b64c; }
+    .setting-row.disabled { opacity: 0.5; cursor: not-allowed; }
+    .setting-row input { width: 18px; height: 18px; margin: 0; accent-color: #81b64c; flex-shrink: 0; cursor: pointer; }
+    .setting-row.disabled input { cursor: not-allowed; }
+    .setting-label { font-size: 14px; font-weight: 600; color: #f0f0f0; }
+    .setting-sub { display: block; font-size: 12px; color: #a6a39e; font-weight: 400; margin-top: 2px; }
+    .share-code-preview { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all; }
+    .bot-preview-card { display: flex; gap: 14px; align-items: flex-start; background: #1e1c1a; border: 1px solid #3c3934; border-radius: 8px; padding: 12px; margin-top: 12px; }
+    .bot-preview-card.hidden { display: none; }
+    .bot-preview-avatar { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; background: #302e2b; border: 1px solid #444; flex-shrink: 0; }
+    .bot-preview-body { flex: 1; min-width: 0; font-size: 13px; }
+    .bot-preview-title { font-size: 15px; font-weight: 700; color: #fff; }
+    .bot-preview-sub { font-size: 12px; color: #a6a39e; margin-top: 2px; }
+    .bot-preview-desc { margin-top: 6px; color: #dcd9d4; word-break: break-word; }
+    .bot-preview-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .bot-preview-pill { font-size: 11px; padding: 2px 7px; border-radius: 4px; background: #302e2b; border: 1px solid #45413b; color: #dcd9d4; }
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; }
+      .bot-card { flex-direction: column; align-items: flex-start; }
+      .avatar-input-row { flex-direction: column; align-items: stretch; }
+      .bot-preview-card { flex-direction: column; align-items: center; text-align: center; }
+      .bot-preview-pills { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Bot Archive Options</h1>
+
+  <section class="panel" aria-labelledby="progress-heading">
+    <h2 id="progress-heading">Crown Progress</h2>
+    <div id="progress-summary" class="progress-summary">Loading crown progress...</div>
+    <div class="progress-bar-track" aria-hidden="true">
+      <div id="progress-bar-fill" class="progress-bar-fill"></div>
+    </div>
+    <div class="actions">
+      <button type="button" id="export-progress-btn" class="secondary">Export Progress (JSON)</button>
+      <button type="button" id="import-progress-btn" class="secondary">Import Progress (JSON)</button>
+      <input type="file" id="import-progress-file" accept=".json" style="display:none" />
+    </div>
+    <div id="progress-status-msg" class="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="appearance-heading">
+    <h2 id="appearance-heading">Appearance</h2>
+    <label class="setting-row">
+      <span>
+        <span class="setting-label">Archived Event Themes</span>
+        <span id="bg-config-summary" class="setting-sub">Applies mapped themes from data/group_themes.json when playing archived bots and restores Chess.com's default for Live bots.</span>
+      </span>
+      <input type="checkbox" id="chk-archived-backgrounds" checked />
+    </label>
+    <label id="custom-pieces-board-row" class="setting-row setting-sub-row">
+      <span>
+        <span class="setting-label">Custom Pieces &amp; Board</span>
+        <span class="setting-sub">Also override the chessboard &amp; 12-piece set when mapped. Turn off to keep event backgrounds only without novelty pieces.</span>
+      </span>
+      <input type="checkbox" id="chk-custom-pieces-board" checked />
+    </label>
+  </section>
+
+  <h2>Custom Bot Maker</h2>
+
+  <form id="bot-form">
+    <div class="row">
+      <div>
+        <label>Bot Name</label>
+        <input id="name" placeholder="Evil Martin" required />
+      </div>
+      <div>
+        <label>Username (no spaces)</label>
+        <input id="username" placeholder="evilmartin" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Group Name</label>
+        <input id="groupName" value="Custom" placeholder="Custom" />
+      </div>
+      <div>
+        <label>Tab</label>
+        <input id="tab" list="tab-options" value="Custom" placeholder="Custom, Extras, 2026..." />
+        <datalist id="tab-options">
+          <option value="Custom"></option>
+          <option value="Extras"></option>
+          <option value="2026"></option>
+          <option value="2025"></option>
+          <option value="2024"></option>
+          <option value="2023"></option>
+          <option value="2022"></option>
+          <option value="2021"></option>
+        </datalist>
+      </div>
+    </div>
+
+    <label>Description</label>
+    <input id="description" placeholder="A custom bot." />
+
+    <div class="row">
+      <div>
+        <label>Rating (100–3500)</label>
+        <input id="rating" type="number" min="100" max="3500" value="1400" />
+      </div>
+      <div>
+        <label>Komodo Skill (1–25)</label>
+        <input id="skill" type="number" min="1" max="25" value="12" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Personality</label>
+        <select id="personality">
+          <option value="default">default</option>
+          <option value="aggressive">aggressive</option>
+          <option value="defensive">defensive</option>
+          <option value="positional">positional</option>
+          <option value="endgame">endgame</option>
+        </select>
+      </div>
+      <div>
+        <label>Opening Book</label>
+        <select id="book">
+          <option value="balanced">balanced</option>
+          <option value="beginner">beginner</option>
+          <option value="classical">classical</option>
+          <option value="positional">positional</option>
+          <option value="gambit">gambit</option>
+          <option value="quick_queen">quick_queen</option>
+          <option value="offbeat">offbeat</option>
+          <option value="indian">indian</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Avatar Image URL (or upload local image)</label>
+    <div class="avatar-input-row">
+      <input id="avatar" value="https://images.chesscomfiles.com/uploads/v1/user/86372808.f93673f8.200x200o.3fbbc6d3beb4.png" />
+      <button type="button" id="avatar-upload-btn" class="secondary">Upload Image</button>
+      <input type="file" id="avatar-file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none" />
+    </div>
+
+    <div class="label-action-row">
+      <label for="speech">Chat Lines (optional JSON — leave unused keys blank)</label>
+      <div class="label-action-btns">
+        <button type="button" id="speech-template-btn" class="secondary">Simple Template</button>
+        <button type="button" id="speech-v2-template-btn" class="secondary">Full v2 Template</button>
+      </div>
+    </div>
+    <textarea id="speech" rows="4" placeholder='{"won": "", "lost": "", "givingCheck": "", "random": ""}'></textarea>
+
+    <div class="actions">
+      <button type="submit">Save Custom Bot</button>
+      <button type="button" id="copy-form-code-btn" class="secondary">Copy Share Code</button>
+      <button type="button" id="import-code-btn" class="secondary">Import Share Code</button>
+      <button type="button" id="export-btn" class="secondary">Export Bots (JSON)</button>
+      <button type="button" id="import-btn" class="secondary">Import Bots (JSON)</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" />
+    </div>
+    <div id="status-msg" class="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <h2>Your Custom Bots</h2>
+  <div id="bot-list"></div>
+
+  <!-- Import Share Code Modal -->
+  <div id="import-code-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="import-code-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="import-code-title">Import Bot Share Code</h3>
+        <button type="button" id="import-code-close" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-note">Paste a <code>CBA1:...</code> share code below to validate and preview the bot before adding it to your custom bots list.</p>
+      <textarea id="import-code-input" class="share-code-preview" rows="4" placeholder="CBA1:..."></textarea>
+      <div id="import-code-error" class="status error" role="alert" aria-live="polite"></div>
+
+      <div id="import-preview-card" class="bot-preview-card hidden">
+        <img id="preview-avatar" class="bot-preview-avatar" alt="Bot avatar preview" />
+        <div class="bot-preview-body">
+          <div id="preview-title" class="bot-preview-title"></div>
+          <div id="preview-sub" class="bot-preview-sub"></div>
+          <div id="preview-desc" class="bot-preview-desc"></div>
+          <div id="preview-pills" class="bot-preview-pills"></div>
+        </div>
+      </div>
+      <div id="import-overwrite-warn" class="modal-warn hidden"></div>
+
+      <div class="actions">
+        <button type="button" id="import-code-save" disabled>Save to My Custom Bots</button>
+        <button type="button" id="import-code-cancel" class="secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Large Avatar Share Warning Modal -->
+  <div id="share-warn-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-warn-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="share-warn-title">Large Avatar Share Code</h3>
+        <button type="button" id="share-warn-close" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <p id="share-warn-summary" class="modal-note"></p>
+      <label class="toggle-inline">
+        <input type="checkbox" id="share-omit-avatar" />
+        <span>Omit embedded avatar (use default avatar for a tiny share code)</span>
+      </label>
+      <label class="toggle-inline">
+        <input type="checkbox" id="share-compress-avatar" checked />
+        <span>Compress embedded avatar to 128&times;128 WebP/JPEG</span>
+      </label>
+      <textarea id="share-warn-output" class="share-code-preview" rows="4" readonly></textarea>
+      <div id="share-warn-status" class="status" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" id="share-warn-copy">Copy Share Code</button>
+        <button type="button" id="share-warn-cancel" class="secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

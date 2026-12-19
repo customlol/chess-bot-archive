@@ -137,6 +137,9 @@ ext.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       sendResponse({
         settings,
         meta: ARCHIVE_DATA.meta || {},
+        baseGroupNames: (ARCHIVE_DATA.botGroups || []).map((g) =>
+          (g.name || '').trim().toLowerCase()
+        ),
         lastIntercepts: Array.isArray(stored.lastIntercepts) ? stored.lastIntercepts : [],
       });
     });

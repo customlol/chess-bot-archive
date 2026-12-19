@@ -98,20 +98,28 @@ LOCAL_SPEECH_FALLBACKS = {
 FIREFOX_ROOT_FILES = {
     "manifest.json",
     "background.js",
+    "save_game_guard.js",
+    "storage.js",
     "content.js",
     "styles.css",
     "popup.html",
     "popup.js",
+    "options.html",
+    "options.js",
     "README.md",
 }
 
 CHROME_ROOT_FILES = {
     "background_chrome.js",
     "page_hook.js",
+    "save_game_guard.js",
+    "storage.js",
     "content.js",
     "styles.css",
     "popup.html",
     "popup.js",
+    "options.html",
+    "options.js",
     "README.md",
 }
 
@@ -362,7 +370,7 @@ def build_chrome_manifest(ff_manifest: dict) -> dict:
         "icons": icon_map,
         "permissions": ["storage", "declarativeNetRequest"],
         "host_permissions": [
-            "*://www.chess.com/*",
+            "*://www.chess.com/play/computer*",
             "*://api.chess.com/*",
             "*://speech-assets.chess.com/*",
         ],
@@ -381,13 +389,13 @@ def build_chrome_manifest(ff_manifest: dict) -> dict:
         "content_scripts": [
             {
                 "matches": ["*://www.chess.com/play/computer*"],
-                "js": ["page_hook.js"],
+                "js": ["page_hook.js", "save_game_guard.js"],
                 "run_at": "document_start",
                 "world": "MAIN",
             },
             {
                 "matches": ["*://www.chess.com/play/computer*"],
-                "js": ["content.js"],
+                "js": ["storage.js", "content.js"],
                 "css": ["styles.css"],
                 "run_at": "document_start",
                 "world": "ISOLATED",
@@ -400,10 +408,16 @@ def build_chrome_manifest(ff_manifest: dict) -> dict:
             ),
             "default_popup": ff_manifest.get("browser_action", {}).get("default_popup", "popup.html"),
         },
+        "options_ui": {
+            "page": ff_manifest.get("options_ui", {}).get("page", "options.html"),
+            "open_in_tab": bool(ff_manifest.get("options_ui", {}).get("open_in_tab", True)),
+        },
         "web_accessible_resources": [
             {
                 "resources": [
                     "data/archived_bots.json",
+                    "data/group_themes.json",
+                    "data/themes/*",
                     "data/speech/*",
                     "data/books/*",
                 ],
@@ -490,7 +504,10 @@ def build_chrome_package(root_dir: Path, ff_manifest: dict, archive_data: dict) 
     dist_dir = root_dir / "dist"
     unpacked_dir = dist_dir / "chrome-unpacked"
     if unpacked_dir.exists():
-        shutil.rmtree(unpacked_dir)
+        try:
+            shutil.rmtree(unpacked_dir)
+        except PermissionError:
+            print(f"  [warn] {unpacked_dir} is locked by another process; updating files in place.")
     unpacked_dir.mkdir(parents=True, exist_ok=True)
 
     missing = []
