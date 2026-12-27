@@ -66,7 +66,7 @@ The remaining **31 pre-v2 bots** (2021–2023) used Chess.com's legacy inline `p
 <details>
 <summary><b>Will using this get me banned on Chess.com?</b></summary>
 
-Almost certainly not. This extension only runs on `/play/computer` to restore retired bots, blocks archived and custom bot games from being saved to Chess.com's servers, and never touches live games against human players, ratings, or paid features. If you'd rather be extra cautious, you can always play archived bots while logged out or toggle the extension off when playing humans.
+Use at your own risk. This is an unofficial extension and is not endorsed by Chess.com, so there is some risk whenever you modify the site. That said, it only runs on `/play/computer`, blocks archived and custom bot games from saving to Chess.com's servers, and has no engine or move-suggestion features affecting live human games. If you're still on v1.0, update to the latest release first—and if you want to be extra cautious, play archived bots logged out or disable the extension when playing humans.
 </details>
 
 <details>
